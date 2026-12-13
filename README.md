@@ -1,4 +1,17 @@
-# Samsung One UI Guide — Galaxy A55 5G (SM-A556E/DS)
+<p align="center">
+  <img src="assets/branding/icon-bold.svg" alt="Ikon terminal racoonwan5" width="128">
+</p>
+
+<h1 align="center">Samsung One UI Guide — Galaxy A55 5G (SM-A556E/DS)</h1>
+
+<p align="center">
+  <strong>Panduan Bahasa Indonesia: backup terminal, upgrade resmi One UI 7 → 8 → 9, dan riset Unofficial yang aman.</strong><br>
+  <a href="#cara-menjalankan-lokal">Mulai lokal</a> ·
+  <a href="samsung-one-ui-official/README.md">Panduan Official</a> ·
+  <a href="samsung-one-ui-unofficial/README.md">Riset Unofficial</a> ·
+  <a href="samsung-one-ui-unofficial/galaxy-s9-plus-experimental/recovery/README.md">Rescue S9+</a> ·
+  <a href="site/index.html">Tutorial HTML</a>
+</p>
 
 Panduan berbahasa Indonesia, open-source: backup via terminal,
 upgrade resmi One UI 7 → 8 → 9 yang aman, dan dokumentasi riset jalur
@@ -53,6 +66,11 @@ bootloader) dapat membatalkan garansi, me-trip Knox permanen, dan merusak
 perangkat — lakukan atas risiko Anda sendiri setelah membaca panduan lengkap.
 
 ## Status rilis
+
+<p align="center">
+  <img src="assets/branding/logo-bold.svg" alt="racoonwan5" width="340">
+</p>
+<p align="center"><sub>Branding <strong>racoonwan5</strong> — SVG adalah format utama di README ini; versi PNG tersedia di <code>assets/branding/</code> untuk kebutuhan lain.</sub></p>
 
 - [x] Nama repo & judul proyek: `evlskyy/samsung-one-ui-guide`
 - [x] Lisensi: `LICENSE` (MIT)
