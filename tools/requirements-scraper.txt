@@ -1,0 +1,2 @@
+# Optional scraper dependency. The script falls back to the standard library.
+scrapling[fetchers]>=0.5

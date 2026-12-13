@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galaxy A55 SM-A556E — Backup Terminal &amp; Upgrade One UI 7 → 8 → 9</title>
+<meta name="description" content="Tutorial Bahasa Indonesia: backup Samsung Galaxy A55 5G SM-A556E/DS via terminal, update resmi One UI 7, 8, sampai One UI 9 yang aman, plus dokumentasi jalur tidak-resmi yang jujur soal risiko.">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#backup">Lewati ke panduan backup</a>
+<p class="sr-only copied-live" aria-live="polite"></p>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="#ringkasan" aria-label="Kembali ke ringkasan">
+      <span class="brand-mark" aria-hidden="true">A55</span>
+      <span>Galaxy A55 · SM-A556E<small>Backup terminal &amp; One UI 7 → 8 → 9</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a href="#backup">Backup</a>
+      <a href="#official">Resmi</a>
+      <a href="#cek-firmware">Cek firmware</a>
+      <a href="#tidak-resmi">Tidak resmi</a>
+      <a href="#s9plus">S9+</a>
+      <a href="#risiko">Risiko</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero" id="ringkasan">
+  <span class="eyebrow">Panduan komunitas · Data per 13 Desember 2026 · Bukan situs Samsung</span>
+  <h1>Backup Galaxy A55 lewat terminal,<br>lalu upgrade <span class="grad">One UI 9</span> dengan aman.</h1>
+  <p class="lead">Alur lengkapnya sederhana: verifikasi backup dulu, baru sentuh update.
+  SM-A556E sebenarnya <strong>sudah didukung resmi ke One UI 9 (Android 17)</strong> — yang tertinggal
+  tinggal beberapa CSC. Halaman ini menunjukkan cara memeriksa CSC Anda, backup yang benar-benar
+  bisa dipulihkan, dan kapan jalur tidak-resmi layak dipertimbangkan.</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#backup">Mulai dari backup</a>
+    <a class="btn btn-ghost" href="#cek-firmware">Cek model &amp; CSC saya</a>
+  </div>
+  <div class="stat-grid" aria-label="Fakta kunci SM-A556E">
+    <div class="stat"><b>One UI 9</b><span>Android 17 · mulai 25 Okt 2026 untuk SM-A556E (build awal A556EXXUIEZJ1)</span></div>
+    <div class="stat"><b>± Feb 2029</b><span>Batas patch keamanan yang dilaporkan untuk seri ini; masih ada satu upgrade OS lagi yang dijanjikan</span></div>
+    <div class="stat"><b>5 CSC tertinggal</b><span>CHE, CHL, CHO, CHT, CHX (Chile) masih Android 16 pada snapshot 11 Des 2026</span></div>
+    <div class="stat"><b>XID ✔ One UI 9</b><span>Indonesia termasuk CSC yang sudah menerima build One UI 9 pada snapshot yang sama</span></div>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <aside class="toc" aria-label="Daftar isi">
+    <h2>Isi panduan</h2>
+    <nav>
+      <a href="#backup">1 · Backup via terminal</a>
+      <a href="#official">2 · Update resmi 7 → 8 → 9</a>
+      <a href="#cek-firmware">3 · Cek firmware saya</a>
+      <a href="#tidak-resmi">4 · Jalur tidak resmi</a>
+      <a href="#s9plus">4b · S9+ Experimental</a>
+      <a href="#risiko">5 · Matriks risiko</a>
+      <a href="#faq">6 · FAQ</a>
+      <a href="#sumber">Sumber &amp; disclaimer</a>
+    </nav>
+    <div class="toc-progress">
+      <span class="progress-label">0 dari 0 selesai (0%)</span>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-bar"></div>
+      </div>
+      <p>Checklist persiapan tersimpan hanya di browser Anda.</p>
+      <button type="button" class="copy-btn" id="reset-checklist">Reset checklist</button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ================= BACKUP ================= -->
+    <section id="backup">
+      <p class="section-kicker">Bagian 1 · Jangan update sebelum backup teruji</p>
+      <h2>Backup Samsung via terminal</h2>
+      <p class="sub">Terminal di sini dipakai untuk menarik file user lewat ADB dan membuat
+      checksum. Perlu diluruskan sejak awal: <code class="inline">adb backup</code> sudah deprecated —
+      banyak aplikasi menolak di-backup dan hasilnya diam-diam tidak lengkap. Jadi panduan ini
+      memakai dua lapis: <strong>terminal untuk media/file</strong>, ditambah Smart Switch PC atau
+      Google One untuk data aplikasi.</p>
+
+      <ol class="steps">
+        <li>
+          <b class="title">Aktifkan USB debugging</b>
+          <p>Settings → About phone → Software information → ketuk <em>Build number</em> 7×.
+          Lalu Settings → Developer options → <strong>USB debugging</strong> ON. Colokkan kabel,
+          pilih mode <strong>File transfer</strong>, terima prompt otorisasi di layar HP.</p>
+        </li>
+        <li>
+          <b class="title">Pasang platform-tools, verifikasi device terbaca</b>
+          <p>Perintah <code class="inline">adb devices -l</code> harus menunjukkan serial dengan
+          state <code class="inline">device</code> (bukan <code class="inline">unauthorized</code>).</p>
+        </li>
+        <li>
+          <b class="title">Catat identitas device</b>
+          <p>Model persis, build, patch keamanan, dan CSC. Ketiga hal ini yang menentukan
+          firmware mana yang sah untuk HP Anda — nama “Galaxy A55” saja tidak cukup.</p>
+        </li>
+        <li>
+          <b class="title">Tarik folder user, buat checksum, uji buka file</b>
+          <p>Script di repo (<code class="inline">samsung-one-ui-official/scripts/backup-device.sh</code>)
+          melakukan ini: <code class="inline">--dry-run</code> hanya menampilkan rencana;
+          <code class="inline">--execute</code> baru menarik file. Terakhir, putar satu video dan
+          buka beberapa foto <em>dari folder backup di komputer</em> — bukan dari HP.</p>
+        </li>
+      </ol>
+
+      <h3>Perintah per sistem operasi</h3>
+      <div class="tabs" role="tablist" aria-label="Pilih sistem operasi">
+        <button type="button" class="tab-btn" role="tab" data-os-target="linux" aria-selected="true">Linux</button>
+        <button type="button" class="tab-btn" role="tab" data-os-target="macos" aria-selected="false" tabindex="-1">macOS</button>
+        <button type="button" class="tab-btn" role="tab" data-os-target="windows" aria-selected="false" tabindex="-1">Windows</button>
+      </div>
+
+      <div class="tab-panel" data-os="linux" role="tabpanel">
+        <div class="codeblock">
+          <div class="codehead"><span>Linux · backup + checksum</span><button type="button" class="copy-btn" data-copy-target="code-linux">Salin</button></div>
+          <pre><code id="code-linux">adb version
+adb devices -l
+adb shell getprop ro.product.model
+adb shell getprop ro.build.display.id
+adb shell getprop ro.build.version.security_patch
+adb shell getprop | grep -i csc
+
+mkdir -p backup-a55/{DCIM,Pictures,Download,Documents,Music,Movies}
+adb pull /sdcard/DCIM       backup-a55/DCIM
+adb pull /sdcard/Pictures   backup-a55/Pictures
+adb pull /sdcard/Download   backup-a55/Download
+adb pull /sdcard/Documents  backup-a55/Documents
+adb pull /sdcard/Music      backup-a55/Music
+adb pull /sdcard/Movies     backup-a55/Movies
+adb shell pm list packages -f &gt; backup-a55/packages.txt
+
+cd backup-a55 &amp;&amp; find . -type f ! -name SHA256SUMS.txt -print0 \
+  | sort -z | xargs -0 sha256sum &gt; SHA256SUMS.txt
+sha256sum -c SHA256SUMS.txt</code></pre>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-os="macos" role="tabpanel" hidden>
+        <div class="codeblock">
+          <div class="codehead"><span>macOS · backup + checksum</span><button type="button" class="copy-btn" data-copy-target="code-macos">Salin</button></div>
+          <pre><code id="code-macos">adb version
+adb devices -l
+adb shell getprop ro.product.model
+adb shell getprop ro.build.display.id
+adb shell getprop ro.build.version.security_patch
+
+mkdir -p backup-a55/DCIM backup-a55/Pictures backup-a55/Download
+mkdir -p backup-a55/Documents backup-a55/Music backup-a55/Movies
+adb pull /sdcard/DCIM       backup-a55/DCIM
+adb pull /sdcard/Pictures   backup-a55/Pictures
+adb pull /sdcard/Download   backup-a55/Download
+adb pull /sdcard/Documents  backup-a55/Documents
+adb pull /sdcard/Music      backup-a55/Music
+adb pull /sdcard/Movies     backup-a55/Movies
+adb shell pm list packages -f &gt; backup-a55/packages.txt
+
+cd backup-a55 &amp;&amp; find . -type f ! -name SHA256SUMS.txt -print0 \
+  | sort -z | xargs -0 shasum -a 256 &gt; SHA256SUMS.txt
+shasum -a 256 -c SHA256SUMS.txt</code></pre>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-os="windows" role="tabpanel" hidden>
+        <div class="codeblock">
+          <div class="codehead"><span>Windows PowerShell · backup + checksum</span><button type="button" class="copy-btn" data-copy-target="code-windows">Salin</button></div>
+          <pre><code id="code-windows">adb version
+adb devices -l
+adb shell getprop ro.product.model
+adb shell getprop ro.build.display.id
+adb shell getprop ro.build.version.security_patch
+
+New-Item -ItemType Directory -Force backup-a55\DCIM, backup-a55\Pictures
+New-Item -ItemType Directory -Force backup-a55\Download, backup-a55\Documents
+New-Item -ItemType Directory -Force backup-a55\Music, backup-a55\Movies
+adb pull /sdcard/DCIM       backup-a55\DCIM
+adb pull /sdcard/Pictures   backup-a55\Pictures
+adb pull /sdcard/Download   backup-a55\Download
+adb pull /sdcard/Documents  backup-a55\Documents
+adb pull /sdcard/Music      backup-a55\Music
+adb pull /sdcard/Movies     backup-a55\Movies
+adb shell pm list packages -f | Out-File -Encoding utf8 backup-a55\packages.txt
+
+Get-FileHash backup-a55\DCIM\* -Algorithm SHA256</code></pre>
+        </div>
+      </div>
+      <p class="copied-live" aria-live="polite"></p>
+
+      <h3>Apa yang ter-backup — dan apa yang tidak</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Jenis data</th><th>Via terminal?</th><th>Yang benar-benar perlu dilakukan</th></tr></thead>
+          <tbody>
+            <tr><td>Foto, video, dokumen di /sdcard</td><td>Ya — adb pull</td><td>Seperti blok kode di atas, lalu verifikasi SHA256</td></tr>
+            <tr><td>Data privat aplikasi</td><td>Tidak (butuh root)</td><td>Smart Switch PC / Google One / export bawaan aplikasi</td></tr>
+            <tr><td>SMS/MMS &amp; riwayat panggilan</td><td>Terbatas di Android modern</td><td>Smart Switch PC atau ekspor in-app</td></tr>
+            <tr><td>Kode 2FA authenticator</td><td>Tidak</td><td>Ekspor dari aplikasi authenticator sebelum update</td></tr>
+            <tr><td>Chat &amp; media WhatsApp</td><td>Sebagian saja</td><td>Backup in-app terenkripsi + simpan kuncinya terpisah</td></tr>
+            <tr><td>Daftar aplikasi terpasang</td><td>Ya — pm list packages</td><td>Simpan packages.txt sebagai inventaris pasca-update</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warning">
+        <span class="tag warning">Jangan tertipu adb backup</span>
+        <p>Perintah lama <code class="inline">adb backup</code> sudah deprecated. Ia terlihat berjalan,
+        tetapi aplikasi modern dapat menolak backup tanpa peringatan. Jika panduan lain menyuruh
+        mengandalkan itu sebagai satu-satunya backup sebelum upgrade besar, jangan ikuti.</p>
+      </div>
+
+      <h3>Checklist sebelum lanjut</h3>
+      <label class="check-item"><input type="checkbox" class="prep-check"><span>USB debugging aktif dan <code class="inline">adb devices -l</code> menunjukkan state “device”.</span></label>
+      <label class="check-item"><input type="checkbox" class="prep-check"><span>Model tercatat persis SM-A556E/DS, bukan sekadar “Galaxy A55”.</span></label>
+      <label class="check-item"><input type="checkbox" class="prep-check"><span>Folder DCIM/Pictures/Download/dll. selesai ditarik dan checksum terverifikasi 100%.</span></label>
+      <label class="check-item"><input type="checkbox" class="prep-check"><span>Beberapa file backup dibuka/diputar dari komputer dan berfungsi.</span></label>
+      <label class="check-item"><input type="checkbox" class="prep-check"><span>Lapis kedua selesai: Smart Switch PC, Google One, atau export in-app.</span></label>
+      <label class="check-item"><input type="checkbox" class="prep-check"><span>Kode authenticator dan kunci backup chat aman di tempat terpisah.</span></label>
+      <label class="check-item"><input type="checkbox" class="prep-check"><span>Baterai ≥ 50% atau terhubung charger; ruang kosong lega tersedia.</span></label>
+    </section>
+
+    <!-- ================= OFFICIAL ================= -->
+    <section id="official">
+      <p class="section-kicker">Bagian 2 · Jalur yang benar untuk hampir semua orang</p>
+      <h2>Update resmi: One UI 7 → 8 → 9</h2>
+      <p class="sub">A55 lahir dengan One UI 6.1 (Android 14). Samsung menjanjikan empat upgrade
+      OS besar, jadi rangkaian resminya adalah One UI 7 (Android 15), One UI 8 (Android 16),
+      One UI 9 (Android 17), dan satu lompatan lagi setelahnya.</p>
+
+      <div class="timeline" aria-label="Linimasa One UI Galaxy A55">
+        <div class="tl-card"><b class="ver">One UI 6.1</b><span class="android">Android 14 · bawaan pabrik 2024</span><p>Titik mulai A55.</p></div>
+        <div class="tl-card"><b class="ver">One UI 7</b><span class="android">Android 15</span><p>Upgrade besar pertama. Contoh build A556EXXU7BYDB (2025).</p><span class="pill info">Resmi</span></div>
+        <div class="tl-card"><b class="ver">One UI 8</b><span class="android">Android 16</span><p>Build awal India A556EXXUACYIA, ±1,9 GB. Indonesia ikut pada snapshot yang sama.</p><span class="pill ok">Resmi</span></div>
+        <div class="tl-card current"><b class="ver">One UI 9</b><span class="android">Android 17 · 25 Okt 2026</span><p>Build awal SM-A556E: A556EXXUIEZJ1. Upgrade besar ke-3 dari 4 yang dijanjikan.</p><span class="pill ok">Resmi</span></div>
+        <div class="tl-card"><b class="ver">One UI 9.5 / 10</b><span class="android">Perkiraan / dijanjikan</span><p>9.5 diperkirakan menyusul di siklus Android 17; satu upgrade OS terakhir dijanjikan sampai ±2029.</p><span class="pill warn">Belum pasti</span></div>
+      </div>
+
+      <div class="card official">
+        <h3>Cara OTA (disarankan)</h3>
+        <ol class="steps">
+          <li><b class="title">Buka pembaruan perangkat lunak</b><p><strong>Settings → Software update → Download and install</strong> (nama menu bisa sedikit berbeda antarversi).</p></li>
+          <li><b class="title">Unduh lewat Wi-Fi stabil</b><p>Matikan VPN/proksi yang mengganggu koneksi ke server Samsung. Jangan cabut daya saat instalasi.</p></li>
+          <li><b class="title">Restart dan biarkan optimasi selesai</b><p>HP boleh hangat dan lambat beberapa menit pertama — itu normal untuk optimasi aplikasi pasca-upgrade.</p></li>
+          <li><b class="title">Verifikasi hasil</b><p>Settings → About phone → Software information: versi One UI/Android dan patch keamanan harus sesuai target.</p></li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>Kalau update belum muncul</h3>
+        <p>Peluncuran bertahap per CSC dan operator. CSC Chile tertentu pada snapshot 11 Des 2026
+        masih di Android 16 <code class="inline">A556EXXSIDZI3</code> sementara 77 region lain sudah
+        One UI 9. Urutan penanganan yang aman:</p>
+        <ol class="steps">
+          <li><b class="title">Periksa manual sekali lagi</b><p>Download and install, pastikan HP online dengan tanggal yang benar.</p></li>
+          <li><b class="title">Bandingkan CSC + build Anda</b><p>Gunakan alat cek firmware di bagian berikutnya. Jika CSC Anda pada daftar tertinggal, “belum muncul” adalah perilaku resmi — bukan kerusakan.</p></li>
+          <li><b class="title">Tunggu jendela CSC Anda</b><p>Pilihan paling aman. Tidak ada garansi, tidak ada risiko data.</p></li>
+          <li><b class="title">Opsional: firmware resmi manual</b><p>Unduh firmware resmi <em>SM-A556E persis</em> dari server Samsung (mis. <code class="inline">samloader download -m SM-A556E -r XID</code> untuk Indonesia), lalu flash memakai Odin di Windows. Pilihan <code class="inline">HOME_CSC</code> berniat mempertahankan data, <code class="inline">CSC</code> biasa me-reset — keduanya bukan janji bebas wipe. Bit bootloader tidak bisa turun: build baru misalnya bit 19 tidak dapat digantikan firmware bit lama.</p></li>
+        </ol>
+      </div>
+
+      <div class="callout danger">
+        <span class="tag danger">Dua hal yang tidak boleh dilakukan</span>
+        <p><strong>Jangan downgrade bit bootloader.</strong> Sekali bit naik, firmware bit lebih rendah akan ditolak
+        dan bisa membuat device menolak boot. <strong>Jangan flash firmware varian lain</strong> (A556B/A556S/A5560) hanya
+        karena namanya sama-sama “A55” — modem dan region-nya berbeda.</p>
+      </div>
+    </section>
+
+    <!-- ================= CHECKER ================= -->
+    <section id="cek-firmware">
+      <p class="section-kicker">Bagian 3 · Cek dulu, flash belakangan</p>
+      <h2>Cek model &amp; CSC saya</h2>
+      <p class="sub">Alat kecil di halaman ini (logika di <code class="inline">assets/app.js</code>)
+      memakai snapshot metadata per 11–13 Des 2026. Hasilnya panduan, bukan jaminan:
+      ketersediaan selalu bergantung pada CSC persis di HP Anda pada hari-H.</p>
+
+      <div class="card">
+        <form class="checker" id="fw-checker">
+          <label class="field">Model
+            <small>Contoh: SM-A556E atau SM-A556E/DS</small>
+            <input type="text" id="fw-model" placeholder="SM-A556E" autocomplete="off" required>
+          </label>
+          <label class="field">CSC / region
+            <small>Indonesia = XID · Chile = CHE/CHL/CHO/CHT/CHX</small>
+            <select id="fw-csc">
+              <option value="XID">XID — Indonesia</option>
+              <option value="CHE">CHE — Chile (Entel)</option>
+              <option value="CHL">CHL — Chile (Claro)</option>
+              <option value="CHO">CHO — Chile</option>
+              <option value="INS">INS — India</option>
+              <option value="XXV">XXV — Vietnam</option>
+              <option value="THL">THL — Thailand</option>
+              <option value="OTHER">Lainnya / tidak tahu</option>
+            </select>
+          </label>
+          <label class="field">Versi saat ini
+            <small>Sesuai About phone di HP Anda</small>
+            <select id="fw-current">
+              <option value="6">One UI 6.x (Android 14)</option>
+              <option value="7">One UI 7 (Android 15)</option>
+              <option value="8" selected>One UI 8 (Android 16)</option>
+              <option value="9">One UI 9 (Android 17)</option>
+            </select>
+          </label>
+          <div><button class="btn btn-primary" type="submit">Periksa rekomendasi</button></div>
+        </form>
+        <div class="result" id="fw-result" role="status" aria-live="polite"></div>
+      </div>
+
+      <h3>Snapshot CSC pada Desember 2026</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>CSC</th><th>Region</th><th>Posisi pada snapshot</th><th>Build contoh</th></tr></thead>
+          <tbody>
+            <tr><td>XID</td><td>Indonesia</td><td>One UI 9, build Nov 2026 tersedia</td><td>A556EXXSJEZK2</td></tr>
+            <tr><td>INS / XXV / THL</td><td>India / Vietnam / Thailand</td><td>Termasuk gelombang awal One UI 9</td><td>A556EXXUIEZJ1 → EZ K2</td></tr>
+            <tr><td>CHE · CHL · CHO · CHT · CHX</td><td>Chile (operator &amp; umum)</td><td>Masih tertinggal: Android 16 per 11 Des 2026</td><td>A556EXXSIDZI3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub">Build keamanan terbaru SM-A556E pada scrape 13 Des 2026:
+      <code class="inline">A556EXXSJEZK2</code> (25 Nov 2026, patch Nov 2026, bit bootloader 19).
+      Tanggal per CSC berbeda-beda; verifikasi ulang sebelum mengunduh apa pun.</p>
+    </section>
+
+    <!-- ================= UNOFFICIAL ================= -->
+    <section id="tidak-resmi">
+      <p class="section-kicker">Bagian 4 · Folder Unofficial — riset, bukan patch jadi</p>
+      <h2>Kalau perangkat saya tidak kebagian One UI 9 resmi?</h2>
+      <p class="sub">Bagian ini sengaja jujur: di repo ini <strong>tidak ada</strong> file patch bypass,
+      ROM port, atau script flashing. Yang ada adalah peta keputusan dan gerbang riset,
+      karena “memaksa One UI 9” pada perangkat yang memang tidak tercover resmi adalah
+      pekerjaan build sistem operasi — bukan sekadar mengganti satu berkas pengaturan.</p>
+
+      <div class="callout info">
+        <span class="tag info">Koreksi premis yang penting</span>
+        <p>Untuk <strong>SM-A556E</strong>, premis “tidak didukung One UI 9” umumnya tidak tepat:
+        model ini sudah resmi ke One UI 9 sejak 25 Okt 2026. Yang belum tercover pada snapshot
+        hanyalah CSC tertentu. Karena itu urutan obatnya selalu mulai dari jalur resmi.</p>
+      </div>
+
+      <ol class="steps">
+        <li><b class="title">U1 — Tunggu CSC resmi Anda</b>
+          <p>Risiko nol. Jika CSC Anda termasuk yang tertinggal (mis. Chile pada snapshot),
+          menunggu adalah keputusan teknis yang benar, bukan kegagalan.</p></li>
+        <li><b class="title">U2 — Firmware resmi SM-A556E dari CSC lain (manual, opsional)</b>
+          <p>Masih build resmi Samsung untuk model yang sama, dipasang manual. Tetap berisiko:
+          fitur operator/VoLTE bisa berubah, opsi <code class="inline">CSC</code> menghapus data,
+          jalur OTA berikutnya mengikuti CSC baru, dan downgrade bit tidak mungkin.</p></li>
+        <li><b class="title">U3 — Custom ROM / port komunitas (eksperimental)</b>
+          <p>Hanya bila tidak ada firmware resmi yang cocok sama sekali. Syaratnya berat:
+          unlock bootloader (Knox trip permanen), device tree &amp; vendor blob yang cocok,
+          dan penerimaan bahwa Samsung Pay, Secure Folder, Play Integrity, serta garansi
+          tidak lagi dijamin. Proyek ini mendokumentasikan syaratnya di
+          <code class="inline">samsung-one-ui-unofficial/RESEARCH-CHECKLIST.md</code> dan
+          menyediakan preflight read-only yang menolak mode apply apa pun.</p></li>
+      </ol>
+
+      <div class="card unofficial">
+        <h3>Kenapa tidak ada “patch bypass sekali klik”?</h3>
+        <p style="color:var(--text-muted)">Bootloader A55 yang terkunci hanya menerima image yang
+        ditandatangani Samsung (dm-verity/AVB). Mengganti teks versi agar updater “tertipu”
+        tidak membuat sistem bisa boot — updater memeriksa model, CSC, tanda tangan, dan bit
+        bootloader. Sedangkan menyalin One UI Samsung secara harfiah melanggar lisensi dan
+        tetap tidak menandatangani apa pun. Karena itu pendekatan proyek ini clean-room:
+        pola antarmuka ditiru sebagai sistem desain orisinal, sedangkan isi tutorial dan
+        kode ditulis baru. Tidak ada logo, screenshot, font, firmware, atau teks Samsung yang dipakai.</p>
+      </div>
+
+      <div class="callout danger">
+        <span class="tag danger">Tidak akan dilakukan proyek ini</span>
+        <p>Tidak meng-host firmware Samsung · tidak ada bypass FRP/akun · tidak ada klaim lolos
+        Play Integrity/Knox · tidak ada zip porting anonim · tidak ada flashing ke HP utama
+        sebelum teruji di perangkat sekunder khusus riset.</p>
+      </div>
+    </section>
+
+    <!-- ================= S9+ EXPERIMENTAL ================= -->
+    <section id="s9plus">
+      <p class="section-kicker">Bagian 4b · Samsung Galaxy S9+ — eksperimental</p>
+      <h2>S9+ Experimental: target komunitas, bukan janji proyek ini</h2>
+      <p class="sub">Galaxy S9+ berhenti di Android 10 / One UI 2.5 secara resmi (patch keamanan
+      sekitar Mei 2022). Track ini mendokumentasikan port komunitas eksperimental untuk
+      varian Exynos saja — dengan gerbang model yang keras dan tanpa ROM/patch apa pun
+      di repo ini.</p>
+
+      <div class="callout warning">
+        <span class="tag warning">Status upstream: masih work in progress</span>
+        <p>Proyek komunitas <strong>Unofficial UN1CA 9810</strong> menargetkan basis One UI yang jauh
+        lebih baru untuk Exynos 9810 (S9, S9+, Note9), dan pengelolanya sendiri melabeli
+        bring-up One UI 9/Android 17 sebagai <strong>work in progress — expect bugs</strong>.
+        LineageOS untuk <code class="inline">star2lte</code> juga sudah tidak maintained.
+        Halaman ini merangkum fakta itu; ia tidak menyatakan ROM mana pun sudah stabil.</p>
+      </div>
+
+      <h3>Matriks varian S9+</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Model</th><th>SoC</th><th>Codename</th><th>Status di track ini</th></tr></thead>
+          <tbody>
+            <tr><td>SM-G965F / SM-G965FD / SM-G965N</td><td>Exynos 9810</td><td><code class="inline">star2lte</code></td><td>Kandidat eksperimental — lanjut ke checklist riset</td></tr>
+            <tr><td>SM-G965U / U1 / W / 9650</td><td>Snapdragon 845</td><td>—</td><td><strong>STOP</strong> — tidak didukung track Exynos ini</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card unofficial">
+        <h3>Cek varian S9+ Anda</h3>
+        <p style="color:var(--text-muted)">Masukkan nomor model persis dari <em>Settings → About phone</em>.
+        Alat ini hanya menerapkan matriks di atas — bukan jaminan ROM dapat diinstal.</p>
+        <form class="checker" id="s9-checker" style="grid-template-columns: 1fr auto;">
+          <label class="field">Nomor model S9+
+            <small>Contoh: SM-G965F · SM-G965U1</small>
+            <input type="text" id="s9-model" placeholder="SM-G965F" autocomplete="off" required>
+          </label>
+          <div><button class="btn btn-primary" type="submit">Periksa varian</button></div>
+        </form>
+        <div class="result" id="s9-result" role="status" aria-live="polite"></div>
+      </div>
+
+      <ol class="steps">
+        <li><b class="title">Preflight read-only dulu</b>
+          <p><code class="inline">galaxy-s9-plus-experimental/scripts/preflight-s9plus.sh</code>
+          membaca model, build, status bootloader, dan baterai lewat ADB, lalu menjawab
+          <strong>LANJUT-Riset</strong> atau <strong>STOP</strong>. Script ini menolak mode apply/flash/unlock apa pun.</p></li>
+        <li><b class="title">Backup ganda + EFS/modem</b>
+          <p>Instalasi pertama route UN1CA melakukan repartition dan menghapus data. Tanpa backup
+          file, backup kedua (Smart Switch/in-app), dan backup EFS/modem, jangan lanjut.</p></li>
+        <li><b class="title">Ikuti dokumen upstream pada hari-H</b>
+          <p>Kebutuhan build dan pemasangan berubah cepat selama proyek upstream masih WIP.
+          Repo upstream: <a href="https://github.com/Eend15/Unofficial-Un1ca-9810" target="_blank" rel="noopener noreferrer">Eend15/Unofficial-Un1ca-9810</a> ·
+          LineageOS wiki: <a href="https://wiki.lineageos.org/devices/star2lte/" target="_blank" rel="noopener noreferrer">wiki.lineageos.org/devices/star2lte/</a></p></li>
+        <li><b class="title">Uji dengan checklist, catat apa adanya</b>
+          <p>Kamera, VoLTE/IMS per CSC, fingerprint/iris, DeX, dan aplikasi bank adalah area uji wajib
+          di <code class="inline">TEST-CHECKLIST.md</code>. Hasil “menolak jalan” ditulis apa adanya — bukan disembunyikan.</p></li>
+      </ol>
+
+      <div class="card unofficial">
+        <h3>Kalau S9+ sudah mati total karena salah ROM</h3>
+        <p style="color:var(--text-muted)">Jangan langsung menebak firmware lain. Urutannya:
+        catat model persis → force restart (<strong>Volume Bawah + Power</strong>) → charge 30 menit
+        + deteksi USB → coba Download Mode (<strong>Volume Bawah + Bixby + Power</strong>) →
+        hanya bila layar biru muncul, rescue memakai firmware <strong>stok resmi model yang persis sama</strong>.
+        Toolkit read-only di repo (<code class="inline">galaxy-s9-plus-experimental/recovery/</code>):
+        <code class="inline">detect-dead-device.sh</code> mengklasifikasikan koneksi komputer sebagai
+        <code class="inline">ADB_ONLINE</code>, <code class="inline">USB_ENUMERATED</code>, atau
+        <code class="inline">NO_USB_DETECTED</code>; <code class="inline">check-stock-package.sh</code>
+        menolak paket firmware dengan token model berbeda atau bit bootloader lebih rendah.</p>
+        <div class="callout danger" style="margin-bottom:0">
+          <span class="tag danger">Batas jujur rescue software</span>
+          <p>Bila setelah semua tahap tetap <strong>tidak ada enumerasi USB dan tidak ada layar</strong>,
+          itu kasus hard-brick/hardware (baterai/PMIC/storage/bootloader — teknisi board-level).
+          Tidak ada script komputer yang dapat menghidupkannya, dan toolkit ini tidak berpura-pura bisa.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:22px">
+        <table>
+          <thead><tr><th>Branch upstream UN1CA</th><th>Isi</th><th>Catatan untuk kasus kita</th></tr></thead>
+          <tbody>
+            <tr><td>Android-16</td><td>One UI 8.0 / Android 16, donor Galaxy S22</td><td>Lini yang paling mungkin terkait instalasi One UI 8 sebelumnya — tetapi tanpa filename build, itu hanya kemungkinan, bukan bukti.</td></tr>
+            <tr><td>Seventeen</td><td>One UI 9.0 / Android 17 QPR1, donor Galaxy S24 FE</td><td>Masih <strong>work in progress</strong> upstream; TODO upstream masih memuat item konektivitas, performa/RAM, dan port biometrik yang belum selesai. Bukan penawar panas otomatis.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub">Upstream: <a href="https://github.com/Eend15/Unofficial-Un1ca-9810" target="_blank" rel="noopener noreferrer">github.com/Eend15/Unofficial-Un1ca-9810</a>.
+      Pada pemeriksaan 13 Des 2026 repo itu tidak memiliki GitHub Releases — artefak diperoleh dari kanal upstream atau dibangun sendiri (±100 GB ruang disk). Repo tutorial ini tidak membagikan zip ROM.</p>
+
+      <div class="callout warning">
+        <span class="tag warning">Bisakah One UI 9 A55 di-patch ke S9+?</span>
+        <p><strong>Tidak.</strong> Firmware resmi A55 (<code class="inline">SM-A556E</code>, <code class="inline">a55x</code>, Exynos 1480)
+        berbeda SoC, bootloader, partisi, modem, dan tanda tangannya dari S9+. Jalur One UI 9 yang ditujukan
+        untuk S9+ hanyalah port komunitas yang sejak awal ditulis untuk <code class="inline">star2lte</code>
+        (mis. UN1CA 9810) — dan port itu masih <strong>work in progress</strong>. Bila ROM port sebelumnya
+        menunjukkan crash, panas berlebih, dan restart sendiri, jangan menimpa masalah itu dengan port baru:
+        pulihkan stok dulu, uji termal di stok, baru evaluasi eksperimen di device sekunder.</p>
+      </div>
+
+      <div class="callout danger">
+        <span class="tag danger">Khusus S9+</span>
+        <p>Umur baterai 2018, risiko repartition, dan varian Snapdragon yang bootloader-nya umumnya
+        tidak bisa dibuka secara resmi membuat track ini hanya layak untuk <strong>device riset sekunder
+        Exynos</strong>. Unlock Exynos tetap men-trip Knox secara permanen.</p>
+      </div>
+    </section>
+
+    <!-- ================= RISK ================= -->
+    <section id="risiko">
+      <p class="section-kicker">Bagian 5 · Pilih jalur berdasarkan risikonya</p>
+      <h2>Matriks risiko</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Jalur</th><th>Risiko data</th><th>Garansi / Knox</th><th>Kembali ke stok</th><th>Rekomendasi</th></tr></thead>
+          <tbody>
+            <tr><td>OTA resmi</td><td>Rendah (backup tetap wajib)</td><td>Utuh</td><td>Tidak perlu</td><td>Selalu coba ini dulu</td></tr>
+            <tr><td>Firmware resmi manual, CSC sama</td><td>Sedang — tergantung HOME_CSC/CSC</td><td>Umumnya utuh jika resmi &amp; cocok</td><td>Hanya ke bit ≥ saat ini</td><td>Untuk perbaikan resmi terarah</td></tr>
+            <tr><td>Firmware resmi, CSC lain</td><td>Sedang–tinggi</td><td>Dapat berubah mengikuti CSC baru</td><td>Hanya ke bit ≥ saat ini</td><td>Catat alasan tertulis sebelum memilih</td></tr>
+            <tr><td>Unlock + custom ROM</td><td>Tinggi di awal</td><td>Knox trip permanen; garansi berisiko</td><td>Relock bootloader pada ROM custom berisiko; stok tidak memulihkan Knox</td><td>Hanya device riset sekunder</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub">Catatan kecil di baris terakhir: mengembalikan firmware stok tidak
+      “memperbaiki” e-fuse Knox yang sudah trip. Jangan percaya janji sebaliknya dari sumber mana pun.</p>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq">
+      <p class="section-kicker">Bagian 6 · Pertanyaan yang sering muncul</p>
+      <h2>FAQ</h2>
+
+      <details class="faq"><summary>Apakah SM-A556E/DS saya akan mendapatkan One UI 9?</summary>
+        <div class="faq-body"><p>Menurut data publik per Desember 2026: ya, model ini sudah resmi menerima
+        One UI 9 (Android 17) mulai 25 Okt 2026, build awal <code class="inline">A556EXXUIEZJ1</code>.
+        Yang berbeda hanyalah jadwal per CSC. Periksa build &amp; CSC di HP Anda, lalu bandingkan dengan snapshot di halaman ini.</p></div></details>
+
+      <details class="faq"><summary>Kenapa HP teman sudah One UI 9, punya saya belum?</summary>
+        <div class="faq-body"><p>Pembagian per CSC/operator dan kadang per batch nomor seri. Dua A55 dengan
+        CSC berbeda dapat menerima update berminggu-minggu terpisah. Itu perilaku resmi Samsung, bukan tanda HP rusak.</p></div></details>
+
+      <details class="faq"><summary>Bolehkah saya langsung flash firmware CSC lain agar cepat dapat One UI 9?</summary>
+        <div class="faq-body"><p>Itu jalur manual-resmi (U2), bukan hal terlarang secara teknis untuk model yang sama,
+        tetapi risikonya nyata: fitur operator/VoLTE, potensi wipe, jalur OTA berubah, dan bit bootloader tidak bisa turun.
+        Backup terverifikasi dan pencatatan alasan adalah syarat minimumnya.</p></div></details>
+
+      <details class="faq"><summary>Apakah adb backup cukup untuk sebelum upgrade besar?</summary>
+        <div class="faq-body"><p>Tidak. <code class="inline">adb backup</code> deprecated dan banyak aplikasi menolaknya secara diam-diam.
+        Gunakan adb pull untuk file user plus Smart Switch PC / Google One / export in-app sebagai lapis kedua, lalu uji buka file backup.</p></div></details>
+
+      <details class="faq"><summary>Apakah proyek ini punya patch bypass One UI 9?</summary>
+        <div class="faq-body"><p>Belum, dan memang tidak dibuatkan sebagai patch sekali klik. Folder Unofficial berisi
+        dokumentasi risiko, hierarki jalur U1–U3, dan checklist riset. Patch ROM sungguhan membutuhkan source yang dapat
+        di-build, device tree yang cocok, dan pengujian fisik — tidak satu pun dapat dinyatakan selesai hanya dari halaman web.</p></div></details>
+
+      <details class="faq"><summary>Setelah unlock bootloader, bisakah Knox kembali normal?</summary>
+        <div class="faq-body"><p>Tidak. Trip Knox pada Samsung adalah perubahan e-fuse permanen. Kembali ke firmware stok
+        tidak mengembalikannya, dan layanan yang bergantung pada Knox (Samsung Pay/Pass, Secure Folder) tidak dijamin berfungsi lagi.</p></div></details>
+    </section>
+
+    <!-- ================= SOURCES ================= -->
+    <section id="sumber">
+      <p class="section-kicker">Lampiran</p>
+      <h2>Sumber &amp; disclaimer</h2>
+      <div class="card">
+        <h3>Sumber data (diperiksa 13 Des 2026)</h3>
+        <ul>
+          <li>Metadata firmware publik SM-A556E (build, tanggal, CSC):
+            <a href="https://firmwareindex.com/samsung/sm-a556e/" target="_blank" rel="noopener noreferrer">firmwareindex.com/samsung/sm-a556e</a></li>
+          <li>Catatan rilis resmi Samsung per CSC:
+            <a href="https://doc.samsungmobile.com/SM-A556E/" target="_blank" rel="noopener noreferrer">doc.samsungmobile.com/SM-A556E</a></li>
+          <li>Laporan rilis One UI 9 A55: SamMobile (21 Okt 2026) dan liputan FirmwareIndex atas build yang sama.</li>
+          <li>Snapshot yang dipakai halaman ini dihasilkan oleh
+            <code class="inline">tools/scrape_sm_a556e.py</code> (Scrapling) ke
+            <code class="inline">tools/firmware_snapshot.json</code>.</li>
+        </ul>
+        <p style="color:var(--text-muted)">Tanggal dan build dapat berubah setelah snapshot. Selalu verifikasi
+        ulang model + CSC + bit bootloader di device Anda sebelum mengunduh atau memasang apa pun.</p>
+      </div>
+      <div class="callout warning">
+        <span class="tag warning">Disclaimer</span>
+        <p>Proyek komunitas independen. Samsung, Galaxy, dan One UI adalah merek dagang Samsung Electronics Co., Ltd.
+        Proyek ini tidak berafiliasi atau didukung Samsung, dan tidak menyertakan firmware, logo, screenshot, atau
+        aset berpemilik Samsung. Modifikasi perangkat atas risiko Anda sendiri.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Galaxy A55 · SM-A556E/DS — Backup Terminal &amp; One UI Guide</strong> · Proyek komunitas open-source v0.1.0 di <a href="https://github.com/evlskyy/samsung-one-ui-guide" target="_blank" rel="noopener noreferrer">github.com/evlskyy/samsung-one-ui-guide</a>.</p>
+    <p>Lihat folder repo: <code class="inline">samsung-one-ui-official/</code> · <code class="inline">samsung-one-ui-unofficial/</code> · <code class="inline">tools/</code> · <code class="inline">design/</code></p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

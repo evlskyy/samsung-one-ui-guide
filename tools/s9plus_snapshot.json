@@ -1,0 +1,36 @@
+{
+  "device": "Samsung Galaxy S9+",
+  "codename_exynos": "star2lte",
+  "lineageos": {
+    "source_url": "https://wiki.lineageos.org/devices/star2lte/",
+    "no_longer_maintained": true,
+    "supported_models_found": [
+      "SM-G965F",
+      "SM-G965F/DS",
+      "SM-G965N"
+    ],
+    "kernel_source_hint": null
+  },
+  "unofficial_un1ca_9810": {
+    "source_url": "https://github.com/Eend15/Unofficial-Un1ca-9810",
+    "readme_url": "https://raw.githubusercontent.com/Eend15/Unofficial-Un1ca-9810/Seventeen/README.md",
+    "branch_one_ui_9": "Seventeen",
+    "work_in_progress": true,
+    "snapdragon_not_supported": true,
+    "supported_models_found": [
+      "SM-G965F",
+      "SM-G965FD",
+      "SM-G965N"
+    ],
+    "base_firmware_hint": "Galaxy S24 FE SM-S721B"
+  },
+  "official_last": {
+    "note": "Galaxy S9+ official software ended at Android 10 / One UI 2.5 (security patch May 2022 per public firmware indexes)."
+  },
+  "fetched_at_utc": "2026-12-13T10:15:24.076066+00:00",
+  "engines": {
+    "lineageos_wiki": "scrapling",
+    "un1ca_readme": "stdlib-urllib"
+  },
+  "note": "Facts only. Verify the exact model/codename on-device and re-check upstream docs before any experimental work."
+}

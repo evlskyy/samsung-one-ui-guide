@@ -1,0 +1,25 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Local backups & device data — never commit
+backup-*/
+backup-a55/
+device-info.txt
+packages.txt
+SHA256SUMS.txt
+
+# Python scraper environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Firmware & downloaded images — never redistribute from this repo
+*.zip
+*.tar.md5
+*.tar
+*.img
+*.bin
+*.pit
