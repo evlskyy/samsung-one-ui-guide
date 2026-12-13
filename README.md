@@ -66,3 +66,5 @@ Modifikasi perangkat bisa membatalkan garansi. Unlock bootloader juga membuat Kn
 Upload pertama ini sudah saya periksa seperlunya. HTML-nya valid secara struktur, script JS, Bash, dan Python lulus pemeriksaan sintaks, kontras warna lulus 15 dari 15 pemeriksaan WCAG AA, secret scan bersih, dan semua tautan lokal di Markdown masih menunjuk ke file yang ada. Nama repo dan lisensinya adalah `evlskyy/samsung-one-ui-guide` dan MIT di file `LICENSE`.
 
 Koreksi dari pembaca saya terima lewat Issue atau pull request.
+
+<p align="center">made with 🖤 · email support: <a href="mailto:hallosky@spas1.my.id">hallosky@spas1.my.id</a> · Instagram <a href="https://instagram.com/evlskyy">@evlskyy</a></p>
