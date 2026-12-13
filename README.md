@@ -2,10 +2,10 @@
   <img src="assets/branding/icon-bold.svg" alt="Ikon terminal racoonwan5" width="128">
 </p>
 
-<h1 align="center">Samsung One UI Guide — Galaxy A55 5G (SM-A556E/DS)</h1>
+<h1 align="center">Samsung One UI Guide: Galaxy A55 5G (SM-A556E/DS)</h1>
 
 <p align="center">
-  <strong>Panduan Bahasa Indonesia: backup terminal, upgrade resmi One UI 7 → 8 → 9, dan riset Unofficial yang aman.</strong><br>
+  Catatan perawatan Galaxy A55, jalan resmi ke One UI 9, dan dokumentasi eksperimental untuk perangkat yang sudah tidak menerima update.<br>
   <a href="#cara-menjalankan-lokal">Mulai lokal</a> ·
   <a href="samsung-one-ui-official/README.md">Panduan Official</a> ·
   <a href="samsung-one-ui-unofficial/README.md">Riset Unofficial</a> ·
@@ -13,32 +13,26 @@
   <a href="site/index.html">Tutorial HTML</a>
 </p>
 
-Panduan berbahasa Indonesia, open-source: backup via terminal,
-upgrade resmi One UI 7 → 8 → 9 yang aman, dan dokumentasi riset jalur
-tidak-resmi untuk kasus yang tidak tercover resmi.
+Repo ini saya mulai dari dua pertanyaan yang sering muncul. Pertama, bagaimana cara membackup Galaxy A55 lewat terminal sebelum naik One UI versi besar. Kedua, apa yang masih bisa dilakukan saat Galaxy S9+ mati setelah salah memasang ROM. Saya kumpulkan jawaban yang saya pakai di sini, termasuk perintahnya, batasannya, dan beberapa jalan yang sebaiknya tidak ditempuh.
 
-**Status: rilis publik awal v0.1.0 (13 Des 2026) di
-[`evlskyy/samsung-one-ui-guide`](https://github.com/evlskyy/samsung-one-ui-guide).**
-Ini adalah draf publik awal untuk ditinjau komunitas — bukan rilis stabil.
-Bagian Unofficial tetap riset/dokumentasi saja (lihat disclaimer di bawah).
+Versi pertama repo ini terbit pada 13 Desember 2026 sebagai v0.1.0 di [`evlskyy/samsung-one-ui-guide`](https://github.com/evlskyy/samsung-one-ui-guide). Anggap ini draf awal untuk dibaca dan dikoreksi bersama, bukan rilis final. Folder Unofficial isinya riset dan dokumentasi saja.
 
 | Folder | Isi |
 |---|---|
-| [`site/`](site/index.html) | Tutorial HTML satu halaman (dark UI, aksesibel, tanpa framework) |
-| [`samsung-one-ui-official/`](samsung-one-ui-official/README.md) | Backup terminal + update resmi OTA/manual resmi |
-| [`samsung-one-ui-unofficial/`](samsung-one-ui-unofficial/README.md) | Riset eksperimental: fakta, risiko, checklist. **Tanpa patch/flashing script**. Termasuk [`galaxy-s9-plus-experimental/`](samsung-one-ui-unofficial/galaxy-s9-plus-experimental/README.md) untuk S9+ Exynos (`star2lte`, WIP upstream) |
-| [`tools/`](tools/scrape_sm_a556e.py) | Scraper Scrapling → `firmware_snapshot.json` (metadata build/CSC publik) |
-| [`design/`](design/tokens.json) | Design tokens + spesifikasi komponen (clean-room, tanpa aset Samsung) |
+| [`site/`](site/index.html) | Tutorial HTML satu halaman. Bisa dibuka langsung dari file, tanpa framework. |
+| [`samsung-one-ui-official/`](samsung-one-ui-official/README.md) | Backup lewat ADB, pemeriksaan device, dan update resmi lewat OTA atau firmware resmi. |
+| [`samsung-one-ui-unofficial/`](samsung-one-ui-unofficial/README.md) | Catatan riset, matriks risiko, dan checklist. Tidak ada ROM, patch, atau script flashing di folder ini. Di dalamnya ada juga track Galaxy S9+ Exynos (`star2lte`) yang status upstream-nya masih WIP. |
+| [`tools/`](tools/scrape_sm_a556e.py) | Script Scrapling untuk mengambil metadata build dan CSC yang tersedia ke publik. Hasil pemeriksaannya tersimpan sebagai snapshot JSON. |
+| [`design/`](design/tokens.json) | Token desain dan catatan komponen. Semua tulisan dan kode dibuat baru di repo ini. |
 
-## Fakta kunci (snapshot 13 Des 2026)
+## Hal yang perlu dicek sebelum update
 
-- SM-A556E **resmi** menerima One UI 9 (Android 17) mulai 25 Okt 2026,
-  build `A556EXXUIEZJ1`; build keamanan berikutnya `A556EXXSJEZK2`.
-- A55 dijanjikan 4× upgrade OS besar + patch keamanan ± sampai Feb 2029,
-  jadi masih ada satu lompatan OS setelah One UI 9.
-- CSC Chile `CHE/CHL/CHO/CHT/CHX` masih tertinggal di Android 16 pada
-  snapshot 11 Des 2026. Indonesia `XID` sudah di One UI 9.
-- Bit bootloader naik antar-build dan **tidak bisa turun** — jangan downgrade.
+Saya memeriksa data berikut pada 13 Desember 2026. Jadwal update tetap bisa berbeda menurut CSC dan operator.
+
+- One UI 9 untuk SM-A556E mulai bergulir pada 25 Oktober 2026 dengan build `A556EXXUIEZJ1`. Build keamanan setelahnya adalah `A556EXXSJEZK2`.
+- Samsung menjanjikan empat upgrade OS besar untuk A55 dan patch keamanan kira-kira sampai Februari 2029. One UI 9 adalah upgrade besar ketiga, jadi masih ada satu lompatan OS yang dijanjikan.
+- Pada snapshot 11 Desember 2026, CSC Chile `CHE`, `CHL`, `CHO`, `CHT`, dan `CHX` masih berada di Android 16. Indonesia (`XID`) sudah menerima One UI 9.
+- Bit bootloader ikut naik seiring build. Bagian ini tidak bisa diturunkan, jadi jangan mencoba downgrade.
 
 ## Cara menjalankan lokal
 
@@ -58,25 +52,17 @@ python3 tools/scrape_sm_a556e.py --output tools/firmware_snapshot.json
 
 ## Disclaimer
 
-Proyek komunitas independen. Samsung, Galaxy, dan One UI adalah merek dagang
-Samsung Electronics Co., Ltd. Proyek ini tidak berafiliasi dengan dan tidak
-didukung oleh Samsung. Tidak ada firmware, logo, screenshot, atau kode Samsung
-yang disertakan/di-host di repo ini. Modifikasi perangkat (terutama unlock
-bootloader) dapat membatalkan garansi, me-trip Knox permanen, dan merusak
-perangkat — lakukan atas risiko Anda sendiri setelah membaca panduan lengkap.
+Repo ini proyek komunitas. Samsung, Galaxy, dan One UI adalah merek dagang Samsung Electronics Co., Ltd. Repo ini tidak berafiliasi dengan Samsung dan tidak mendapat dukungan dari Samsung. Di sini tidak ada firmware, logo, screenshot, atau kode Samsung yang disertakan atau di-host.
+
+Modifikasi perangkat bisa membatalkan garansi. Unlock bootloader juga membuat Knox trip permanen dan bisa merusak perangkat. Baca panduannya sampai selesai, lalu putuskan sendiri risikonya.
 
 ## Status rilis
 
 <p align="center">
   <img src="assets/branding/logo-bold.svg" alt="racoonwan5" width="340">
 </p>
-<p align="center"><sub>Branding <strong>racoonwan5</strong> — SVG adalah format utama di README ini; versi PNG tersedia di <code>assets/branding/</code> untuk kebutuhan lain.</sub></p>
+<p align="center"><sub>Logo racoonwan5 di atas memakai SVG. File PNG-nya saya simpan juga di <code>assets/branding/</code> untuk keperluan lain.</sub></p>
 
-- [x] Nama repo & judul proyek: `evlskyy/samsung-one-ui-guide`
-- [x] Lisensi: `LICENSE` (MIT)
-- [x] Pemeriksaan otomatis awal: HTML terstruktur valid, JS/Bash/Python lulus
-      syntax check, kontras 15/15 lulus WCAG AA, secret scan bersih,
-      tautan Markdown lokal tidak putus
-- [x] Folder Unofficial dipublikasikan sebagai riset/dokumentasi saja —
-      tanpa ROM, patch, firmware, atau script flashing
-- [ ] Koreksi lanjutan dari pembaca dipersilakan melalui Issue/PR berikutnya
+Upload pertama ini sudah saya periksa seperlunya. HTML-nya valid secara struktur, script JS, Bash, dan Python lulus pemeriksaan sintaks, kontras warna lulus 15 dari 15 pemeriksaan WCAG AA, secret scan bersih, dan semua tautan lokal di Markdown masih menunjuk ke file yang ada. Nama repo dan lisensinya adalah `evlskyy/samsung-one-ui-guide` dan MIT di file `LICENSE`.
+
+Koreksi dari pembaca saya terima lewat Issue atau pull request.
